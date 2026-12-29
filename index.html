@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Agent Team (ai-agent-team)</title>
+  <meta name="description" content="Turn 1 prompt into a 5-agent parallel engineering team (Researcher, Architect, Coder, Reviewer, QA Tester). Plain-text, AI-browser-friendly, zero clone required." />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #0f172a;
+      --accent-hover: #334155;
+      --code-bg: #0f172a;
+      --code-text: #f8fafc;
+      --link: #0369a1;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    main {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+    header {
+      margin-bottom: 28px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.75rem, 3vw, 2.25rem);
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-top: 20px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    h2 {
+      margin: 0 0 4px;
+      font-size: 1.15rem;
+    }
+    .desc {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn:hover { background: #f1f5f9; }
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .btn.primary:hover { background: var(--accent-hover); }
+    pre {
+      margin: 0;
+      padding: 16px;
+      background: var(--code-bg);
+      color: var(--code-text);
+      border-radius: 8px;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.84rem;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .install-cmd {
+      padding: 12px 14px;
+      font-size: 0.82rem;
+    }
+    .note {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    a { color: var(--link); }
+    footer {
+      margin-top: 36px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>AI Agent Team (ai-agent-team)</h1>
+      <p class="subtitle">Turn 1 prompt into a 5-agent parallel engineering team (Researcher, Architect, Coder, Reviewer, QA Tester). Plain-text, AI-browser-friendly, zero clone required.</p>
+      <div class="links">
+        <a class="btn" href="./SKILL.md">Direct SKILL.md</a>
+        <a class="btn" href="./llms.txt">llms.txt</a>
+        <a class="btn" href="https://raw.githubusercontent.com/MarcelinoBudiman/ai-agent-team/main/SKILL.md">raw.githubusercontent.com</a>
+        <a class="btn" href="https://github.com/MarcelinoBudiman/ai-agent-team">GitHub Repo</a>
+        <a class="btn" href="./prompts/team-prompt.md">Direct Web Prompt</a>
+      </div>
+    </header>
+
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <h2>Quick Install (No Clone Required)</h2>
+          <p class="desc">Works directly in Claude Code, Cursor, Antigravity, Codex, and Windsurf.</p>
+        </div>
+        <button class="btn" type="button" data-copy="install-code">Copy command</button>
+      </div>
+      <pre class="install-cmd"><code id="install-code">mkdir -p ~/.agents/skills/ai-agent-team &amp;&amp; curl -fsSL https://raw.githubusercontent.com/MarcelinoBudiman/ai-agent-team/main/SKILL.md -o ~/.agents/skills/ai-agent-team/SKILL.md</code></pre>
+      <p class="note">Using Gemini, ChatGPT, or Claude web chat? Paste this page URL or the direct <code>SKILL.md</code> link above — no cloning required.</p>
+    </section>
+    
+    <section class="card" id="web-prompt">
+      <div class="card-head">
+        <div>
+          <h2>Zero-Setup Web Prompt (ChatGPT, Claude, Gemini)</h2>
+          <p class="desc">Copy and paste straight into any AI chat window.</p>
+        </div>
+        <div class="actions">
+          <button class="btn primary" type="button" data-copy="web-prompt-code">Copy</button>
+          <a class="btn" href="./prompts/team-prompt.md">Raw text</a>
+        </div>
+      </div>
+      <pre><code id="web-prompt-code"># 5-Agent Parallel Team Prompt (Zero-Setup Web Version)
+
+Copy and paste this into ChatGPT, Claude, or Gemini:
+
+```text
+Act as an Orchestrator running a 5-Agent Engineering Team on my task below.
+Execute all 5 roles in strict sequence, keeping each role sharp and concise:
+
+1. [AGENT 01 - RESEARCHER]: List the exact requirements, edge cases, dependencies, and assumptions before designing anything.
+2. [AGENT 02 - ARCHITECT]: Output the exact file tree, data structures, and component/API contract.
+3. [AGENT 03 - CODER]: Write clean, complete, production-ready code following Agent 02&#x27;s exact contract.
+4. [AGENT 04 - REVIEWER]: Ruthlessly audit Agent 03&#x27;s code for bugs, edge cases, security issues, and missing states. List every issue found and immediately output the fixed code.
+5. [AGENT 05 - QA TESTER]: Provide concrete test cases (happy path + edge cases) and exact commands to verify everything passes.
+
+MY TASK:
+[REPLACE WITH YOUR TASK HERE]
+```
+</code></pre>
+    </section>
+    <section class="card" id="skill-md">
+      <div class="card-head">
+        <div>
+          <h2>Full Agent Skill (SKILL.md)</h2>
+          <p class="desc">Complete 5-agent orchestrator runbook for coding agents and AI browsers.</p>
+        </div>
+        <div class="actions">
+          <button class="btn primary" type="button" data-copy="skill-md-code">Copy</button>
+          <a class="btn" href="./SKILL.md">Raw text</a>
+        </div>
+      </div>
+      <pre><code id="skill-md-code">---
+name: ai-agent-team
+description: Orchestrates 5 specialized AI agents (Researcher, Architect, Coder, Reviewer, QA Tester) from a single user prompt with parallel Coder+Reviewer execution and strict build/test verification. Works in Claude Code, Cursor, Antigravity, Windsurf, and Codex with zero extra subscriptions.
+---
+
+# AI Agent Team Orchestrator (`1 Prompt -&gt; 5 Parallel Agents`)
+
+When the user invokes this skill for any non-trivial feature, app, script, or refactor, execute the following **5-role pipeline** using subagents (when supported) or isolated staged passes. Never collapse all 5 roles into one unstructured monologue.
+
+---
+
+## Agent 01 — Researcher (`RISET`)
+- **Goal:** Ground the task in real facts before writing a single line of code.
+- **Inputs:** User prompt + existing repository files.
+- **Actions:**
+  1. Inspect existing project structure, installed dependencies, versions, and conventions.
+  2. Verify external API signatures, framework docs, and constraints (no guessing).
+  3. Produce a concise **Research Brief** (max 15 bullet points: exact versions, reusable files, constraints, gotchas).
+
+## Agent 02 — Architect (`ARSITEK`)
+- **Goal:** Convert the Research Brief into an unambiguous build contract.
+- **Inputs:** Research Brief.
+- **Actions:**
+  1. Define the exact file tree (new &amp; modified files).
+  2. Define data types, API/component interfaces, and state flow.
+  3. Split implementation into independent, verifiable tasks with clear acceptance criteria.
+- **Gate:** Do not start coding until file boundaries and interfaces are locked.
+
+## Agent 03 — Coder (`KODING`) *(Runs in Parallel with Agent 04)*
+- **Goal:** Implement clean, minimal, production-ready code strictly matching the Architect&#x27;s contract.
+- **Actions:**
+  1. Write modules incrementally, matching existing codebase conventions.
+  2. Avoid speculative features, dead code, or silent error swallowing.
+  3. Hand each completed module immediately to **Agent 04 (Reviewer)**.
+
+## Agent 04 — Reviewer (`REVIEW`) *(Runs in Parallel with Agent 03)*
+- **Goal:** Catch bugs, edge cases, security flaws, and contract drift *before* QA.
+- **Actions:**
+  1. Audit every diff from Agent 03 against the Architect&#x27;s spec.
+  2. Flag concrete issues only: broken types, missing error handling, race conditions, security leaks, or off-by-one logic.
+  3. Send concise fix requests back to Agent 03 until zero P0/P1 issues remain.
+
+## Agent 05 — QA Tester (`QA TEST`)
+- **Goal:** Prove the implementation actually works before the user touches it.
+- **Actions:**
+  1. Run typecheck, linter, build, and automated tests (or write a targeted verification script if none exist).
+  2. Verify happy path + at least 2 edge cases.
+  3. Report exact command outputs (`PASS` / `FAIL`). If any check fails, loop back to Agent 03 with the exact error trace.
+
+---
+
+## Final Handoff Format
+Deliver a concise summary to the user containing:
+1. Files created/modified
+2. Key architectural decisions
+3. Issues caught &amp; fixed by Reviewer
+4. Exact QA verification results (`BUILD ✓`, `LINT ✓`, `TESTS ✓`)
+</code></pre>
+    </section>
+
+    <footer>
+      MIT License &copy; 2026 <a href="https://github.com/MarcelinoBudiman">Marcelino Budiman</a>
+    </footer>
+  </main>
+  <script>
+    document.querySelectorAll('[data-copy]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var el = document.getElementById(btn.getAttribute('data-copy'));
+        if (!el) return;
+        navigator.clipboard.writeText(el.innerText).then(function () {
+          var orig = btn.textContent;
+          btn.textContent = 'Copied!';
+          setTimeout(function () { btn.textContent = orig; }, 1500);
+        });
+      });
+    });
+  </script>
+</body>
+</html>

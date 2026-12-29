@@ -1,0 +1,10 @@
+# ai-agent-team
+
+> Turn 1 prompt into a 5-agent parallel engineering team (Researcher, Architect, Coder, Reviewer, QA Tester) — free & open source.
+
+## Plain-Text Resources (No Clone Needed)
+- Full Skill (SKILL.md): https://marcelinobudiman.github.io/ai-agent-team/SKILL.md
+- Web Chat Copy-Paste Prompt: https://marcelinobudiman.github.io/ai-agent-team/prompts/team-prompt.md
+- Raw GitHub SKILL.md: https://raw.githubusercontent.com/MarcelinoBudiman/ai-agent-team/main/SKILL.md
+- Raw GitHub Web Prompt: https://raw.githubusercontent.com/MarcelinoBudiman/ai-agent-team/main/prompts/team-prompt.md
+- GitHub Repository: https://github.com/MarcelinoBudiman/ai-agent-team

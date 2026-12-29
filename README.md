@@ -35,22 +35,48 @@
 
 Asking a single AI thread to research, design, code, review, and test in one pass causes context drift, hallucinated APIs, and endless manual revisions. Splitting the job into **5 isolated roles with explicit handoff contracts** produces cleaner architecture, catches bugs *during* implementation, and verifies the build before you ever touch the output.
 
-## Quick Install
+## Open in Gemini, ChatGPT, or Claude (No Clone Needed)
 
-### Claude Code / Antigravity / Codex (Skills Directory)
+GitHub `blob` URLs render heavy JavaScript HTML and `github.com/robots.txt` blocks several AI crawlers from `/raw/` and `/tree/` paths. Use these **crawler-friendly, plain-text links** instead:
+
+- **Web Page (1-Click Copy + Full Skill):** https://marcelinobudiman.github.io/ai-agent-team/
+- **Direct `SKILL.md` (Plain Text):** https://marcelinobudiman.github.io/ai-agent-team/SKILL.md
+- **Direct Web Prompt (Plain Text):** https://marcelinobudiman.github.io/ai-agent-team/prompts/team-prompt.md
+- **Raw GitHub `SKILL.md`:** https://raw.githubusercontent.com/MarcelinoBudiman/ai-agent-team/main/SKILL.md
+- **AI Discovery Index (`llms.txt`):** https://marcelinobudiman.github.io/ai-agent-team/llms.txt
+
+## Quick Install (No Clone Needed)
+
+### One-Liner (`npx skills`)
+```bash
+npx skills add MarcelinoBudiman/ai-agent-team
+```
+
+### Claude Code / Antigravity / Codex (`curl`)
+```bash
+mkdir -p ~/.agents/skills/ai-agent-team
+curl -fsSL https://raw.githubusercontent.com/MarcelinoBudiman/ai-agent-team/main/SKILL.md \
+  -o ~/.agents/skills/ai-agent-team/SKILL.md
+```
+
+### Cursor / Windsurf (Project Rules via `curl`)
+```bash
+mkdir -p .cursor/rules
+curl -fsSL https://raw.githubusercontent.com/MarcelinoBudiman/ai-agent-team/main/SKILL.md \
+  -o .cursor/rules/ai-agent-team.mdc
+```
+
+### Web Chat (ChatGPT, Claude, Gemini — Zero Setup)
+Open the [web page](https://marcelinobudiman.github.io/ai-agent-team/) (or [raw `team-prompt.md`](https://raw.githubusercontent.com/MarcelinoBudiman/ai-agent-team/main/prompts/team-prompt.md)), copy the prompt, replace `[YOUR_TASK]`, and paste it into any AI chat.
+
+<details>
+<summary>Optional: Install via <code>git clone</code></summary>
+
 ```bash
 git clone https://github.com/MarcelinoBudiman/ai-agent-team.git
 cp ai-agent-team/SKILL.md ~/.agents/skills/ai-agent-team/SKILL.md
 ```
-
-### Cursor / Windsurf (Project Rules)
-```bash
-mkdir -p .cursor/rules
-cp ai-agent-team/SKILL.md .cursor/rules/ai-agent-team.mdc
-```
-
-### Web Chat (ChatGPT, Claude, Gemini — Zero Setup)
-Open [`prompts/team-prompt.md`](./prompts/team-prompt.md), copy the prompt, replace `[YOUR_TASK]`, and paste it into any AI chat.
+</details>
 
 ## What's Included
 
